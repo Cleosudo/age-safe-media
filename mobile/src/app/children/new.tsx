@@ -9,6 +9,7 @@ import { useChildren } from '@/contexts/ChildrenContext';
 import { useToast } from '@/contexts/ToastContext';
 import { describeError } from '@/lib/errors';
 import { colors, layout, spacing, text } from '@/theme/tokens';
+import { ParentOnly } from '@/components/ParentOnly';
 
 const DEFAULT_AVATARS = ['🦄', '🚀', '🐼', '🦊', '🐨', '🐳', '🦕', '🌈', '⚽', '🎨', '🐣', '🧸'];
 
@@ -19,7 +20,7 @@ function bandForAge(age: number): string {
   return '12-14';
 }
 
-export default function NewChildScreen() {
+function NewChildScreenContent() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const toast = useToast();
@@ -50,7 +51,7 @@ export default function NewChildScreen() {
         age_band_depth: 2,
       });
       toast.show(`${name.trim()}’s profile is ready`, 'success');
-      if (isFirst) router.replace('/(tabs)');
+      if (isFirst) router.replace('/profile-select');
       else router.back();
     } catch (err) {
       setError(describeError(err));
@@ -136,3 +137,11 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: layout.screenPadding, paddingBottom: spacing.xxxl, gap: spacing.md },
   label: { ...text.tiny, color: colors.inkSoft, fontWeight: '700' },
 });
+
+export default function NewChildScreen() {
+  return (
+    <ParentOnly>
+      <NewChildScreenContent />
+    </ParentOnly>
+  );
+}

@@ -19,6 +19,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChatBubble, TypingIndicator } from '@/components/ChatBubble';
 import { ChildSwitcher } from '@/components/ChildSwitcher';
+import { useParentLock } from '@/contexts/ParentLockContext';
 import { RecommendationCard } from '@/components/RecommendationCard';
 import {
   AppBar,
@@ -126,7 +127,8 @@ export default function ChatScreen() {
   const insets = useSafeAreaInsets();
   const toast = useToast();
   const { meta } = useAuth();
-  const { activeChild, children: profiles, setActiveChild, savePreferences } = useChildren();
+  const { activeChild, children: profiles, savePreferences } = useChildren();
+  const { switchProfile } = useParentLock();
 
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -387,7 +389,7 @@ export default function ChatScreen() {
           children={profiles}
           activeId={childId}
           onSelect={(id) => {
-            void setActiveChild(id);
+            void switchProfile(id);
           }}
           onManage={() => router.push('/children')}
         />

@@ -3,10 +3,14 @@ import { Tabs } from 'expo-router/js-tabs';
 import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useParentLock } from '@/contexts/ParentLockContext';
 import { colors } from '@/theme/tokens';
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const { lockNow } = useParentLock();
+  // going back to the Chat or Saved tab puts the device back into child mode
+  const lockOnPress = { tabPress: () => lockNow() };
   return (
     <Tabs
       screenOptions={{
@@ -28,6 +32,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen
         name="index"
+        listeners={lockOnPress}
         options={{
           title: 'Chat',
           tabBarIcon: ({ color, size, focused }) => (
@@ -37,6 +42,7 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="favourites"
+        listeners={lockOnPress}
         options={{
           title: 'Saved',
           tabBarIcon: ({ color, size, focused }) => (

@@ -23,8 +23,9 @@ import { describeError } from '@/lib/errors';
 import { accountApi } from '@/services/account';
 import { apiBaseUrl } from '@/services/api';
 import { colors, layout, radius, spacing, text } from '@/theme/tokens';
+import { ParentOnly } from '@/components/ParentOnly';
 
-export default function SettingsScreen() {
+function SettingsScreenContent() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const toast = useToast();
@@ -238,3 +239,11 @@ const styles = StyleSheet.create({
   aboutValue: { flex: 1, color: colors.inkSoft, textAlign: 'right' },
   footer: { ...text.tiny, color: colors.muted, textAlign: 'center', marginTop: spacing.md },
 });
+
+export default function SettingsScreen() {
+  return (
+    <ParentOnly>
+      <SettingsScreenContent />
+    </ParentOnly>
+  );
+}
