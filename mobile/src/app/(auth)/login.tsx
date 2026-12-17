@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, TextField } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
+import { useParentLock } from '@/contexts/ParentLockContext';
 import { useToast } from '@/contexts/ToastContext';
 import { colors, radius, shadows, spacing, text } from '@/theme/tokens';
 
@@ -14,6 +15,7 @@ export default function LoginScreen() {
   const insets = useSafeAreaInsets();
   const { signIn, busy, error, clearError, authMode, session } = useAuth();
   const toast = useToast();
+  const { unlockSilently } = useParentLock();
 
   const [email, setEmail] = useState(authMode === 'demo' ? 'parent@demo.sg' : '');
   const [password, setPassword] = useState(authMode === 'demo' ? 'demo1234' : '');
@@ -35,6 +37,7 @@ export default function LoginScreen() {
     if (!validate()) return;
     try {
       await signIn(email, password);
+      unlockSilently();
       toast.show('Welcome back!', 'success');
       router.replace('/');
     } catch {

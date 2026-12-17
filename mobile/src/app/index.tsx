@@ -4,18 +4,21 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '@/contexts/AuthContext';
 import { useChildren } from '@/contexts/ChildrenContext';
+import { useParentLock } from '@/contexts/ParentLockContext';
 import { colors, text } from '@/theme/tokens';
 
 /** Boot gate: decides between sign-in, first-run profile creation and the app. */
 export default function Index() {
   const { ready, session } = useAuth();
   const { loading, children } = useChildren();
+  const { profileChosen } = useParentLock();
 
   if (!ready) return <BootSplash label="Waking up your library…" />;
   if (!session) return <Redirect href="/(auth)/login" />;
   if (loading && children.length === 0) return <BootSplash label="Loading profiles…" />;
   if (children.length === 0) return <Redirect href={{ pathname: '/children/new', params: { first: '1' } }} />;
 
+  if (!profileChosen) return <Redirect href="/profile-select" />;
   return <Redirect href="/(tabs)" />;
 }
 

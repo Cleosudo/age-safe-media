@@ -21,6 +21,7 @@ import { describeError } from '@/lib/errors';
 import { reportsApi } from '@/services/reports';
 import { colors, layout, radius, spacing, text } from '@/theme/tokens';
 import type { Report, ReportRange } from '@/types/api';
+import { ParentOnly } from '@/components/ParentOnly';
 
 const RANGE_OPTIONS: { value: ReportRange; label: string }[] = [
   { value: 'daily', label: 'Daily' },
@@ -28,7 +29,7 @@ const RANGE_OPTIONS: { value: ReportRange; label: string }[] = [
   { value: 'monthly', label: 'Monthly' },
 ];
 
-export default function DashboardScreen() {
+function DashboardScreenContent() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { activeChild, children: profiles, setActiveChild } = useChildren();
@@ -224,3 +225,11 @@ const styles = StyleSheet.create({
   feedbackFill: { backgroundColor: colors.mint400, borderRadius: radius.pill },
   feedbackFillNegative: { backgroundColor: colors.peach },
 });
+
+export default function DashboardScreen() {
+  return (
+    <ParentOnly>
+      <DashboardScreenContent />
+    </ParentOnly>
+  );
+}

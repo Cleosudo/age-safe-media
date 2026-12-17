@@ -20,10 +20,11 @@ import { confirmAction } from '@/lib/confirm';
 import { describeError } from '@/lib/errors';
 import { colors, layout, spacing, text } from '@/theme/tokens';
 import type { SortMode } from '@/types/api';
+import { ParentOnly } from '@/components/ParentOnly';
 
 const DEFAULT_AVATARS = ['🦄', '🚀', '🐼', '🦊', '🐨', '🐳', '🦕', '🌈', '⚽', '🎨', '🐣', '🧸'];
 
-export default function EditChildScreen() {
+function EditChildScreenContent() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const toast = useToast();
@@ -233,3 +234,11 @@ const styles = StyleSheet.create({
   label: { ...text.tiny, color: colors.inkSoft, fontWeight: '700' },
   divider: { height: 1, backgroundColor: colors.line },
 });
+
+export default function EditChildScreen() {
+  return (
+    <ParentOnly>
+      <EditChildScreenContent />
+    </ParentOnly>
+  );
+}

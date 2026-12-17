@@ -14,6 +14,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChildSwitcher } from '@/components/ChildSwitcher';
+import { useParentLock } from '@/contexts/ParentLockContext';
 import { AppBar, Badge, Button, EmptyState, ErrorState, LoadingState, centredContent } from '@/components/ui';
 import { useChildren } from '@/contexts/ChildrenContext';
 import { useToast } from '@/contexts/ToastContext';
@@ -26,7 +27,8 @@ export default function FavouritesScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const toast = useToast();
-  const { activeChild, children: profiles, setActiveChild } = useChildren();
+  const { activeChild, children: profiles } = useChildren();
+  const { switchProfile } = useParentLock();
 
   const [items, setItems] = useState<Favourite[]>([]);
   const [loading, setLoading] = useState(true);
@@ -102,7 +104,7 @@ export default function FavouritesScreen() {
           children={profiles}
           activeId={activeChild.id}
           onSelect={(id) => {
-            void setActiveChild(id);
+            void switchProfile(id);
           }}
           onManage={() => router.push('/children')}
           label="Showing"

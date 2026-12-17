@@ -10,8 +10,9 @@ import { useToast } from '@/contexts/ToastContext';
 import { confirmAction } from '@/lib/confirm';
 import { describeError } from '@/lib/errors';
 import { colors, layout, spacing, text } from '@/theme/tokens';
+import { ParentOnly } from '@/components/ParentOnly';
 
-export default function ChildrenScreen() {
+function ChildrenScreenContent() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const toast = useToast();
@@ -158,3 +159,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+
+export default function ChildrenScreen() {
+  return (
+    <ParentOnly>
+      <ChildrenScreenContent />
+    </ParentOnly>
+  );
+}
